@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>C11 Organic Chemistry — Complete Study Guide — Exam Simulator</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: Arial, sans-serif; background: #f5f7fa; color: #1a1a1a; line-height: 1.6; }
+  .header { background: #1a3c5e; color: white; padding: 20px; text-align: center; position: sticky; top: 0; z-index: 100; }
+  .header h1 { font-size: 22px; }
+  .timer { font-size: 28px; font-weight: 700; margin-top: 8px; font-variant-numeric: tabular-nums; }
+  .timer.warning { color: #ff9800; }
+  .timer.danger { color: #ff4444; animation: pulse 1s infinite; }
+  @keyframes pulse { 50% { opacity: 0.5; } }
+  .container { max-width: 800px; margin: 0 auto; padding: 20px; }
+  .exam-info {
+    background: white; border-radius: 12px; padding: 20px; margin-bottom: 20px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08); text-align: center;
+  }
+  .exam-info .stat { display: inline-block; margin: 0 16px; }
+  .exam-info .stat-val { font-size: 24px; font-weight: 700; color: #2a5f8f; }
+  .exam-info .stat-label { font-size: 12px; color: #888; }
+  .q-card {
+    background: white; border-radius: 12px; padding: 24px; margin-bottom: 16px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  }
+  .q-card .q-header { display: flex; justify-content: space-between; margin-bottom: 12px; }
+  .q-card .q-num { font-size: 12px; color: #888; text-transform: uppercase; letter-spacing: 1px; }
+  .q-card .q-marks { font-size: 12px; color: #2a5f8f; font-weight: 600; }
+  .q-card .q-text { font-size: 16px; margin-bottom: 12px; }
+  .q-card textarea {
+    width: 100%; min-height: 100px; padding: 12px; border: 2px solid #e0e0e0;
+    border-radius: 8px; font-family: inherit; font-size: 14px; resize: vertical;
+  }
+  .q-card textarea:focus { border-color: #2a5f8f; outline: none; }
+  .answer-reveal {
+    margin-top: 12px; padding: 12px 16px; background: #f0faf0;
+    border-left: 3px solid #2d8a4e; border-radius: 4px; font-size: 14px;
+    display: none; white-space: pre-wrap;
+  }
+  .answer-reveal.show { display: block; }
+  .controls { text-align: center; margin: 24px 0; }
+  .controls button {
+    padding: 12px 32px; border: none; border-radius: 8px; font-size: 16px;
+    font-weight: 600; cursor: pointer; margin: 0 8px;
+  }
+  .btn-start { background: #2a5f8f; color: white; }
+  .btn-start:hover { background: #1a3c5e; }
+  .btn-submit { background: #2d8a4e; color: white; }
+  .btn-submit:hover { background: #1d6a3e; }
+  .btn-show { background: #e0e0e0; color: #333; }
+  .btn-show:hover { background: #d0d0d0; }
+  .hidden { display: none; }
+  .results {
+    background: white; border-radius: 12px; padding: 32px; text-align: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  }
+  .results h2 { font-size: 28px; margin-bottom: 16px; }
+  .results .time-taken { font-size: 18px; color: #555; }
+</style>
+</head>
+<body>
+<div class="header">
+  <h1>C11 Organic Chemistry — Complete Study Guide — Exam Simulator</h1>
+  <div class="timer" id="timer">--:--</div>
+</div>
+<div class="container">
+  <div class="exam-info" id="examInfo">
+    <div class="stat"><div class="stat-val" id="totalQ">-</div><div class="stat-label">Questions</div></div>
+    <div class="stat"><div class="stat-val" id="totalM">-</div><div class="stat-label">Total Marks</div></div>
+    <div class="stat"><div class="stat-val" id="timeLimit">-</div><div class="stat-label">Minutes</div></div>
+    <div style="margin-top:16px;">
+      <button class="btn-start" id="btnStart" onclick="startExam()">Start Exam</button>
+    </div>
+  </div>
+  <div id="questionsArea" class="hidden"></div>
+  <div id="submitArea" class="hidden controls">
+    <button class="btn-submit" onclick="submitExam()">Submit &amp; View Answers</button>
+  </div>
+  <div id="resultsArea" class="hidden"></div>
+</div>
+<script>
+const EXAM = {"title": "C11 Organic Chemistry \u2014 Complete Study Guide", "timeMinutes": 45, "questions": [{"id": "Question C11.01", "question": "Write down the names and molecular formulae of the first four alkanes.", "answer": "Methane CH\u2084, ethane C\u2082H\u2086, propane C\u2083H\u2088, butane C\u2084H\u2081\u2080.", "marks": 2, "hasImage": false, "imagePath": null}, {"id": "Question C11.02", "question": "Draw the displayed formulae of methane and butane.", "answer": "Methane: H\u2013C\u2013H with H above and H below the central carbon (4 single C\u2013H bonds). Butane: four carbon atoms in a chain, each connected by single bonds, with hydrogen atoms filling the remaining bonds (H\u2083C\u2013CH\u2082\u2013CH\u2082\u2013CH\u2083 in displayed form).", "marks": 2, "hasImage": false, "imagePath": null}, {"id": "Question C11.03", "question": "For the burning of propane in an excess of air, give (a) a word equation and (b) a balanced symbol equation.", "answer": "(a) propane + oxygen \u2192 carbon dioxide + water. (b) C\u2083H\u2088(g) + 5O\u2082(g) \u2192 3CO\u2082(g) + 4H\u2082O(g).", "marks": 2, "hasImage": false, "imagePath": null}, {"id": "Question C11.04", "question": "What do you observe if ethene is bubbled through bromine water? Explain the difference if ethane was bubbled through instead.", "answer": "With ethene, the orange-brown bromine water turns colourless because ethene undergoes an addition reaction with bromine (it is unsaturated). With ethane, the bromine water remains orange-brown because ethane is saturated and cannot undergo addition reactions.", "marks": 2, "hasImage": false, "imagePath": null}, {"id": "Question C11.05", "question": "What are the molecular and displayed formulae of 1,2-dibromoethane?", "answer": "Molecular formula: C\u2082H\u2084Br\u2082. Displayed formula shows H\u2013C\u2013C\u2013H with Br attached to each carbon and the remaining bonds to H.", "marks": 2, "hasImage": false, "imagePath": null}, {"id": "Question C11.06", "question": "One source of hydrogen for the Haber process is the catalytic cracking of ethane. Write the word and symbol equations for this reaction.", "answer": "ethane \u2192 ethene + hydrogen. C\u2082H\u2086 \u2192 C\u2082H\u2084 + H\u2082.", "marks": 2, "hasImage": false, "imagePath": null}, {"id": "Question C11.07", "question": "Unsaturated hydrocarbons take part in addition reactions. (a) Write a word equation for the reaction between propene and hydrogen. (b) Write a symbol equation for the reaction between butene and steam.", "answer": "(a) propene + hydrogen \u2192 propane. (b) C\u2084H\u2088 + H\u2082O \u2192 C\u2084H\u2089OH (butan-1-ol or butan-2-ol).", "marks": 2, "hasImage": false, "imagePath": null}, {"id": "Question C11.08", "question": "Give the structural formulae of (a) propan-2-ol and (b) but-2-ene.", "answer": "(a) CH\u2083CH(OH)CH\u2083. (b) CH\u2083CH=CHCH\u2083.", "marks": 2, "hasImage": false, "imagePath": null}, {"id": "Question C11.09", "question": "Define the term structural isomerism.", "answer": "Structural isomerism occurs when compounds have the same molecular formula but different structural formulae \u2014 i.e. the atoms are bonded together in a different arrangement.", "marks": 2, "hasImage": false, "imagePath": null}, {"id": "Question C11.10", "question": "What are the functional groups of (a) alkenes and (b) alcohols?", "answer": "(a) C=C (carbon\u2013carbon double bond). (b) \u2013OH (hydroxyl group).", "marks": 2, "hasImage": false, "imagePath": null}, {"id": "Question C11.11", "question": "What is the molecular formula of ethene? What is its displayed formula?", "answer": "Molecular formula: C\u2082H\u2084. Displayed formula: H\u2082C=CH\u2082 showing all bonds, with two H atoms on each carbon and a double bond between the two carbons.", "marks": 2, "hasImage": false, "imagePath": null}, {"id": "Question C11.12", "question": "Name the following straight-chain organic compounds: (a) C\u2084H\u2081\u2080 (b) C\u2083H\u2086 (c) C\u2083H\u2087OH.", "answer": "(a) Butane (an alkane). (b) Propene (an alkene). (c) Propan-1-ol (an alcohol).", "marks": 2, "hasImage": false, "imagePath": null}, {"id": "Question C11.13", "question": "State a use for each of the following petroleum fractions: bitumen, diesel, naphtha, and gasoline.", "answer": "Bitumen \u2014 surfacing roads. Diesel \u2014 fuel in diesel engines. Naphtha \u2014 chemical feedstock. Gasoline (petrol) \u2014 fuel in cars.", "marks": 2, "hasImage": false, "imagePath": null}, {"id": "Question C11.14", "question": "Put the following fractions in order of increasing boiling point: diesel, petrol, refinery gas, bitumen, naphtha.", "answer": "Refinery gas \u2192 petrol \u2192 naphtha \u2192 diesel \u2192 bitumen.", "marks": 2, "hasImage": false, "imagePath": null}, {"id": "Question C11.15", "question": "State what is meant by addition polymerisation and give an equation for the formation of poly(ethene) from ethene.", "answer": "Addition polymerisation is the process where many unsaturated monomer molecules (containing C=C double bonds) join together to form a single long-chain polymer. The double bonds break open and single bonds form between monomers. Equation: n CH\u2082=CH\u2082 \u2192 (\u2013CH\u2082\u2013CH\u2082\u2013)_n.", "marks": 2, "hasImage": false, "imagePath": null}, {"id": "Question C11.16", "question": "Draw the structure of the repeating unit in (a) poly(propene) and (b) poly(chloroethene) (PVC).", "answer": "(a) The repeat unit of poly(propene) is \u2013CH\u2082\u2013CH(CH\u2083)\u2013 shown in brackets with n. (b) The repeat unit of PVC is \u2013CH\u2082\u2013CHCl\u2013 shown in brackets with n.", "marks": 2, "hasImage": false, "imagePath": null}, {"id": "Question C11.17", "question": "What common bonding feature must all monomers for addition polymerisation contain?", "answer": "All monomers for addition polymerisation must contain a carbon\u2013carbon double bond (C=C).", "marks": 2, "hasImage": false, "imagePath": null}, {"id": "Question C11.18", "question": "What are the essential features of condensation polymerisation?", "answer": "Condensation polymerisation involves two different monomers, each with reactive functional groups at both ends of the molecule. The monomers join together with the loss of a small molecule (usually water) each time a link is formed. The product is a polymer plus many small molecules of water.", "marks": 2, "hasImage": false, "imagePath": null}, {"id": "Question C11.19", "question": "Name one artificial condensation polymer and state the type of linkage present.", "answer": "Nylon is an artificial condensation polymer. It contains amide links (also called peptide links), formed by the reaction of \u2013NH\u2082 groups with \u2013COOH groups.", "marks": 2, "hasImage": false, "imagePath": null}, {"id": "Question C11.20", "question": "Suggest what the term &#x27;hydrocarbon&#x27; means.", "answer": "A hydrocarbon is a compound composed of hydrogen and carbon only.", "marks": 2, "hasImage": false, "imagePath": null}, {"id": "Question C11.21", "question": "Bromine water can be used to distinguish between ethane and ethene. State the result that would be seen if ethane was bubbled through bromine water.", "answer": "The bromine water would remain orange-brown. Ethane is a saturated hydrocarbon and does not react with bromine water.", "marks": 2, "hasImage": false, "imagePath": null}, {"id": "Question C11.22", "question": "Ethene reacts with steam to produce ethanol. Outline the conditions needed to make this reaction happen.", "answer": "A temperature of 300 \u00b0C, a pressure of 6000 kPa, and a catalyst of phosphoric(V) acid adsorbed on silica pellets.", "marks": 2, "hasImage": false, "imagePath": null}, {"id": "Question C11.23", "question": "Give two uses of ethanol.", "answer": "(1) As a solvent (used in paints, glues, perfumes, printing inks). (2) As a fuel, blended with petrol to make gasohol.", "marks": 2, "hasImage": false, "imagePath": null}, {"id": "Question C11.24", "question": "Ethene is used as a monomer in the formation of poly(ethene). Give the process by which poly(ethene) is made.", "answer": "Addition polymerisation. Many ethene monomer molecules join together \u2014 the C=C double bonds break open and single bonds form between the molecules to make a long chain.", "marks": 2, "hasImage": false, "imagePath": null}, {"id": "Question C11.25", "question": "Petroleum is a mixture of compounds composed of hydrogen and carbon only. What do we call these compounds?", "answer": "Hydrocarbons.", "marks": 2, "hasImage": false, "imagePath": null}, {"id": "Question C11.26", "question": "Petroleum can be separated into fractions by fractional distillation. State the physical properties of the compounds in each fraction that make this separation possible.", "answer": "The compounds in each fraction have similar boiling points (or boiling ranges). The separation works because different compounds have different boiling points, allowing them to condense at different heights in the fractionating column.", "marks": 2, "hasImage": false, "imagePath": null}, {"id": "Question C11.27", "question": "The heavier fractions from petroleum are sometimes cracked to form alkenes. Describe the conditions needed for this process.", "answer": "The hydrocarbon fraction is mixed with a powdered catalyst (silica, alumina or zeolites) and heated to a high temperature of about 500 \u00b0C. The cracked vapours are then separated by distillation.", "marks": 2, "hasImage": false, "imagePath": null}, {"id": "Question C11.28", "question": "A long-chain molecule from petroleum was cracked to form two different alkenes. Complete the equation: C\u2081\u2080H\u2082\u2082 \u2192 C\u2084H\u2088 + 2___ + ___", "answer": "C\u2081\u2080H\u2082\u2082 \u2192 C\u2084H\u2088 + 2C\u2083H\u2086 + H\u2082 (or other valid combinations that balance). The remaining atoms must balance: 10 carbons and 22 hydrogens on each side.\n\n---\n\n## 5. Exam Focus \u2014 Ranked by Importance\n\n1. Homologous series, general formulae and naming \u2014 Know alkanes (C_nH_{2n+2}), alkenes (C_nH_{2n}), alcohols (C_nH_{2n+1}OH); be able to name and write formulae for the first six members; understand naming prefixes (meth-, eth-, prop-, but-, pent-, hex-).\n\n2. Test for unsaturation and addition reactions \u2014 The bromine water test is a favourite exam question: alkenes decolourise bromine water (addition reaction), alkanes do not. Know bromination, hydrogenation, and hydration with conditions and equations.\n\n3. Fractional distillation and cracking \u2014 Describe how petroleum is separated into fractions us", "marks": 2, "hasImage": false, "imagePath": null}], "totalMarks": 56};
+let timerInterval = null;
+let secondsLeft = 0;
+let startTime = null;
+
+document.getElementById('totalQ').textContent = EXAM.questions.length;
+document.getElementById('totalM').textContent = EXAM.totalMarks;
+document.getElementById('timeLimit').textContent = EXAM.timeMinutes;
+
+function startExam() {
+  document.getElementById('btnStart').classList.add('hidden');
+  document.getElementById('questionsArea').classList.remove('hidden');
+  document.getElementById('submitArea').classList.remove('hidden');
+  secondsLeft = EXAM.timeMinutes * 60;
+  startTime = Date.now();
+  renderQuestions();
+  timerInterval = setInterval(tick, 1000);
+  tick();
+}
+
+function tick() {
+  secondsLeft--;
+  const m = Math.floor(secondsLeft / 60);
+  const s = secondsLeft % 60;
+  const el = document.getElementById('timer');
+  el.textContent = `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+  el.className = 'timer' + (secondsLeft < 300 ? (secondsLeft < 60 ? ' danger' : ' warning') : '');
+  if (secondsLeft <= 0) { clearInterval(timerInterval); submitExam(); }
+}
+
+function renderQuestions() {
+  const area = document.getElementById('questionsArea');
+  area.innerHTML = '';
+  EXAM.questions.forEach((q, i) => {
+    const div = document.createElement('div');
+    div.className = 'q-card';
+    div.innerHTML = `
+      <div class="q-header">
+        <span class="q-num">Question ${i+1} — ${q.id}</span>
+        <span class="q-marks">[${q.marks} marks]</span>
+      </div>
+      <div class="q-text">${q.question}</div>
+      <textarea id="ans_${i}" placeholder="Write your answer here..."></textarea>
+      <div class="answer-reveal" id="reveal_${i}"><b>Model Answer:</b><br>${q.answer}</div>
+    `;
+    area.appendChild(div);
+  });
+}
+
+function submitExam() {
+  clearInterval(timerInterval);
+  const elapsed = Math.round((Date.now() - startTime) / 1000);
+  const m = Math.floor(elapsed / 60);
+  const s = elapsed % 60;
+
+  document.getElementById('submitArea').classList.add('hidden');
+  document.querySelectorAll('.answer-reveal').forEach(el => el.classList.add('show'));
+  document.querySelectorAll('textarea').forEach(el => el.disabled = true);
+  document.getElementById('timer').textContent = 'DONE';
+  document.getElementById('timer').className = 'timer';
+
+  const results = document.getElementById('resultsArea');
+  results.classList.remove('hidden');
+  results.innerHTML = `
+    <div class="results">
+      <h2>Exam Complete</h2>
+      <div class="time-taken">Time taken: ${m}m ${s}s</div>
+      <p style="margin-top:12px;color:#555;">Model answers shown below each question. Review your responses.</p>
+    </div>
+  `;
+
+  try {
+    const sessions = JSON.parse(localStorage.getItem('sf_exam_sessions') || '[]');
+    sessions.push({ date: new Date().toISOString(), questions: EXAM.questions.length, totalMarks: EXAM.totalMarks, timeSec: elapsed });
+    localStorage.setItem('sf_exam_sessions', JSON.stringify(sessions));
+  } catch(e) {}
+}
+</script>
+</body>
+</html>
